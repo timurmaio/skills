@@ -23,17 +23,17 @@
 | Область              | Решение                                                                                 | Правила                                                                 |
 | -------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Структура приложения | Домены в `{{FEATURES_DIR}}/<domain>`, снаружи — только публичный `index.ts`                 | [features.md](features.md)                                              |
-| UI-примитивы         | React Aria (`react-aria-components`, `react-aria`): доступность и клавиатура из коробки | [§ 12](code.md#утилиты-и-кейсы), [accessibility.md](accessibility.md)       |
-| Дизайн-система       | <пакет или папка>: компоненты без доменной семантики, каждый со story                   | [§ 5](styling.md#стилизация)                                                    |
+| UI-примитивы         | React Aria (`react-aria-components`, `react-aria`): доступность и клавиатура из коробки | [code.md](code.md#утилиты-и-кейсы), [accessibility.md](accessibility.md) |
+| Дизайн-система       | <пакет или папка>: компоненты без доменной семантики, каждый со story                   | [styling.md](styling.md#стилизация)                                     |
 | Таблицы              | <компонент таблицы>; табличный kernel напрямую не импортируется                         | [tables.md](tables.md)                                                  |
-| Стили                | Tailwind CSS с semantic-токенами, `tailwind-variants` для состояний, CSS Modules — редко | [§ 5](styling.md#стилизация)                                                    |
-| Серверное состояние  | TanStack Query; условный запуск — `skipToken`                                           | [§ 4](react.md#компоненты-react)                                              |
+| Стили                | Tailwind CSS с semantic-токенами, `tailwind-variants` для состояний, CSS Modules — редко | [styling.md](styling.md#стилизация)                                     |
+| Серверное состояние  | TanStack Query; условный запуск — `skipToken`                                           | [react.md](react.md#компоненты-react)                                   |
 | Формы                | TanStack Form                                                                           | [forms.md](forms.md)                                                    |
-| API                  | `openapi-fetch` с типами из OpenAPI                                                     | [§ 12](code.md#утилиты-и-кейсы)                                             |
-| Клиентское состояние | `zustand`                                                                               | [§ 4](react.md#компоненты-react)                                              |
-| URL-состояние        | `nuqs`; ключи в `camelCase`                                                             | [§ 3](code.md#именование)                                                    |
-| i18n и навигация     | <библиотека i18n>; ссылки и роутинг — через обёртку проекта                             | [§ 10](code.md#переводы-i18n)                                               |
-| Утилиты              | `es-toolkit`, `date-fns`; валидация данных — `zod`                                      | [§ 12](code.md#утилиты-и-кейсы)                                             |
+| API                  | `openapi-fetch` с типами из OpenAPI                                                     | [code.md](code.md#утилиты-и-кейсы)                                      |
+| Клиентское состояние | `zustand`                                                                               | [react.md](react.md#компоненты-react)                                   |
+| URL-состояние        | `nuqs`; ключи в `camelCase`                                                             | [code.md](code.md#именование)                                           |
+| i18n и навигация     | <библиотека i18n>; ссылки и роутинг — через обёртку проекта                             | [code.md](code.md#переводы-i18n)                                        |
+| Утилиты              | `es-toolkit`, `date-fns`; валидация данных — `zod`                                      | [code.md](code.md#утилиты-и-кейсы)                                      |
 | Аналитика и ошибки   | <аналитика>; <error tracking>                                                           | [analytics.md](analytics.md)                                            |
 | Тесты                | Vitest и Testing Library; UI-компоненты — Storybook                                     | [testing.md](testing.md)                                                |
 
@@ -45,7 +45,7 @@
 - **Стиль:** `//` для однострочных, `/** ... */` для JSDoc. Пишите полными предложениями: заглавная буква, точка в конце.
 - **JSDoc:** Подробный — у основной экспортируемой сущности. Краткий — у внутренних функций, где когнитивно сложно. Описывайте «зачем», не «что делает».
 - **TODO-комментарии:** Для отслеживания технического долга используйте структурированный формат.
-  - **Формат:** `// TODO: [TICKET-123] Описание задачи, которую нужно выполнить.`
+  - **Формат:** `// TODO: [{{TICKET_KEY}}-123] Описание задачи, которую нужно выполнить.`
 
 ### Примеры
 
@@ -74,7 +74,7 @@ for (const [columnId, size] of Object.entries(savedSizes)) {
 	if (size > 0) validatedSizes[columnId] = size;
 }
 
-// TODO: [PROJ-512] Заменить на useResizeObserver после обновления библиотеки.
+// TODO: [{{TICKET_KEY}}-512] Заменить на useResizeObserver после обновления библиотеки.
 function handleResize() {
 	// ...
 }

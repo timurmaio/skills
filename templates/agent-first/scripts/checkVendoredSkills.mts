@@ -44,7 +44,10 @@ function collectFiles(baseDir: string, currentDir: string, results: SkillFile[])
 }
 
 function computeSkillFolderHash(skillDir: string): string {
-	const files = collectFiles(skillDir, skillDir, []).sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+	// Сортировка по кодовым точкам, а не через localeCompare: порядок не зависит от локали ОС и CI.
+	const files = collectFiles(skillDir, skillDir, []).sort((a, b) =>
+		a.relativePath < b.relativePath ? -1 : a.relativePath > b.relativePath ? 1 : 0,
+	);
 	const hash = createHash("sha256");
 	for (const file of files) {
 		hash.update(file.relativePath);
