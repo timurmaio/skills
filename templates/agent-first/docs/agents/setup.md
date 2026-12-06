@@ -14,7 +14,7 @@
 
 ## Подключение skills
 
-Источник skills — `.agents/skills/`. Codex и Cursor читают его сами. Claude Code видит skills через закоммиченные симлинки `.claude/skills/<name>` → `../../.agents/skills/<name>`. Из остального в `.claude/` закоммичен только `settings.json` с общими разрешениями, личные — в `.claude/settings.local.json`; прочее gitignored.
+Источник skills — `.agents/skills/`. Codex и Cursor читают его сами. Claude Code видит skills через закоммиченные симлинки `.claude/skills/<name>` → `../../.agents/skills/<name>`. Из остального в `.claude/` закоммичены `settings.json` (общие разрешения и хуки) и `launch.json` (конфиг запуска dev-сервера), личные настройки — в `.claude/settings.local.json`; прочее gitignored.
 
 Добавляя или переименовывая skill, обновите симлинки в том же diff: `bash scripts/linkClaudeSkills.sh` создаёт недостающие и удаляет висячие, `pnpm lint:skills` падает, если симлинки разошлись с `.agents/skills/`.
 

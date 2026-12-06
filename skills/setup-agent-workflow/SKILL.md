@@ -17,10 +17,12 @@ disable-model-invocation: true
 1. **Получи шаблон.** Склонируй репозиторий во временную папку вне проекта:
 
    ```bash
-   git clone --depth 1 https://github.com/timurmaio/skills "$TMPDIR/agent-first-template"
+   TEMPLATE_DIR="${TMPDIR:-/tmp}/agent-first-template"
+   rm -rf "$TEMPLATE_DIR"
+   git clone --depth 1 https://github.com/timurmaio/skills "$TEMPLATE_DIR"
    ```
 
-   Источник — `$TMPDIR/agent-first-template/templates/agent-first/`.
+   Источник — `$TEMPLATE_DIR/templates/agent-first/`.
    **Done when:** папка шаблона на диске, в ней есть `AGENTS.md` и `.agents/skills/`.
 
 2. **Изучи проект.**
